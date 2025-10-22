@@ -1,0 +1,54 @@
+package com.turmab.helpdesk.resources.exceptions;
+
+import java.io.Serializable;
+
+/**
+ * Esse é o nosso "pacote de erro" padrão para a API.
+ * <p>
+ * Toda vez que a aplicação precisa mandar uma resposta de erro (como 404 Not Found),
+ * a gente monta um objeto dessa classe com todas as informações (quando, o quê, onde)
+ * e manda ele como resposta no formato JSON para o front-end.
+ */
+public class StandardError implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    private Long timestamp;
+    private Integer status;
+    private String error;
+    private String message;
+    private String path;
+
+    public StandardError() {
+        super();
+    }
+
+    /**
+     * Construtor completo para criar uma instância de StandardError.
+     *
+     * @param timestamp O momento em que o erro ocorreu (em milissegundos).
+     * @param status O código de status HTTP (ex: 404, 400).
+     * @param error A descrição do status HTTP (ex: "Not Found", "Bad Request").
+     * @param message A mensagem detalhada da exceção.
+     * @param path O URI da requisição que causou o erro.
+     */
+    public StandardError(Long timestamp, Integer status, String error, String message, String path) {
+        super();
+        this.timestamp = timestamp;
+        this.status = status;
+        this.error = error;
+        this.message = message;
+        this.path = path;
+    }
+
+    // Getters e Setters
+    public Long getTimestamp() { return timestamp; }
+    public void setTimestamp(Long timestamp) { this.timestamp = timestamp; }
+    public Integer getStatus() { return status; }
+    public void setStatus(Integer status) { this.status = status; }
+    public String getError() { return error; }
+    public void setError(String error) { this.error = error; }
+    public String getMessage() { return message; }
+    public void setMessage(String message) { this.message = message; }
+    public String getPath() { return path; }
+    public void setPath(String path) { this.path = path; }
+}
